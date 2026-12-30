@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+:root {
+  /* Pure OLED Pitch-Black Canvas + Sharp Glowing Crimson Palette */
+  --joh-black: #000000;
+  --joh-surface: #070204;
+  --joh-blood: #2B010B;
+  --joh-velvet: #540012;
+  --joh-ruby: #8F001A;
+  --joh-crimson: #D4193C;
+  --joh-neon: #F42449;
+  --joh-blush: #FFE7EA;
+
+  /* Crisp Editorial White & Neutral Ink Hierarchy */
+  --joh-ink-primary: #FFFFFF;
+  --joh-ink-secondary: #A1A1AA;
+  --joh-ink-muted: #71717A;
+
+  /* Typography — Helvetica Neue Neo-Grotesk Primary */
+  --font-sans: 'Helvetica Neue', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Condensed', 'Helvetica Neue', sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    letter-spacing: -0.01em;
+  }
+
+  body {
+    background-color: #000000;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  section[data-section-id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Crisp Pure-White Editorial Headings */
+.joh-glaze-heading {
+  color: #FFFFFF;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
+}
+
+/* Sharp Electric Glowing Crimson Accent Headline */
+.joh-glaze-accent {
+  background: linear-gradient(92deg, #FFFFFF 0%, #FF3B5C 34%, #D4193C 74%, #FF2A4D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 28px rgba(212, 25, 60, 0.85))
+    drop-shadow(0 0 10px rgba(244, 36, 73, 0.45));
+}
+
+/* Sharp Glowing Crimson Metric Callouts */
+.joh-glaze-metric {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FF4261 48%, #D4193C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px rgba(212, 25, 60, 0.72));
+}
+
+/* Ultra-subtle monochrome dot grid on pure #000000 */
+.bg-blueprint-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Giant Outlined Display Wordmark — Pure Glowing Crimson stroke on Pitch Black */
+.portfolio-outline-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.84;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(212, 25, 60, 0.82);
+  text-shadow:
+    0 0 48px rgba(212, 25, 60, 0.62),
+    0 0 16px rgba(143, 0, 26, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(212, 25, 60, 0.16) 0%,
+    rgba(84, 0, 18, 0.06) 55%,
+    transparent 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .portfolio-outline-text {
+    -webkit-text-stroke: 1.5px rgba(212, 25, 60, 0.88);
+  }
+}
+
+/* Pure Pitch-Black Canvas with Subtle Deep-Crimson Corner Glow (zero pink wash!) */
+.joh-aurora-backdrop {
+  background:
+    radial-gradient(ellipse 22% 24% at 0% 14%, rgba(212, 25, 60, 0.28) 0%, rgba(143, 0, 26, 0.14) 40%, transparent 72%),
+    radial-gradient(ellipse 24% 26% at 100% 18%, rgba(212, 25, 60, 0.26) 0%, rgba(143, 0, 26, 0.14) 40%, transparent 72%),
+    radial-gradient(ellipse 22% 24% at 100% 82%, rgba(143, 0, 26, 0.22) 0%, transparent 72%),
+    #000000;
+}
+
+/* Hero Logo Showcase Card — Sleek Dark Obsidian Frame with Focused Glowing Crimson Core */
+.joh-logo-stage {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(212, 25, 60, 0.56) 0%, rgba(143, 0, 26, 0.34) 34%, rgba(43, 1, 11, 0.58) 64%, #080103 100%),
+    linear-gradient(160deg, #1A0207 0%, #0B0104 52%, #040001 100%);
+  border: 1px solid rgba(212, 25, 60, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 30px 90px -20px rgba(0, 0, 0, 0.98),
+    0 0 72px -10px rgba(212, 25, 60, 0.56);
+}
+
+/* Stealth Pitch-Black Glass Panel Surface with Crimson Hover Glow */
+.joh-panel {
+  background:
+    linear-gradient(180deg, rgba(84, 0, 18, 0.14) 0%, rgba(12, 2, 5, 0.96) 28%, #060203 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 20px 50px -24px rgba(0, 0, 0, 0.98);
+}
+
+.joh-panel:hover {
+  border-color: rgba(212, 25, 60, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(212, 25, 60, 0.35),
+    0 22px 58px -18px rgba(212, 25, 60, 0.45),
+    0 0 34px -10px rgba(212, 25, 60, 0.3);
+}
+
+/* Sleek Dark Obsidian Secondary Pill */
+.joh-gloss-pill {
+  background: linear-gradient(180deg, #0E0406 0%, #050102 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px -10px rgba(0, 0, 0, 0.92);
+}
+
+.joh-gloss-pill:hover {
+  border-color: rgba(212, 25, 60, 0.72);
+  background: linear-gradient(180deg, #3D000D 0%, #1C0107 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 26px -4px rgba(212, 25, 60, 0.55);
+}
+
+/* Primary Pure Glowing Crimson CTA Capsule — No harsh white/pink outline! */
+.joh-gloss-cta {
+  background: linear-gradient(180deg, #E51A40 0%, #C81234 56%, #990822 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 34px rgba(212, 25, 60, 0.7),
+    0 0 12px rgba(244, 36, 73, 0.38),
+    0 10px 24px -8px rgba(0, 0, 0, 0.95);
+}
+
+.joh-gloss-cta:hover {
+  background: linear-gradient(180deg, #F52148 0%, #D4193C 54%, #AE0A28 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 0 48px rgba(212, 25, 60, 0.88),
+    0 0 18px rgba(244, 36, 73, 0.52),
+    0 12px 28px -6px rgba(0, 0, 0, 0.95);
+}
+
+/* Primary Clean Glowing Crimson Brand Stamp Block (JOH SOLUTIONS.) — Sharp & Borderless-Sleek */
+.joh-brand-block {
+  background: linear-gradient(135deg, #E5193E 0%, #D4193C 55%, #A30A26 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 40px rgba(212, 25, 60, 0.78),
+    0 0 14px rgba(212, 25, 60, 0.5);
+}
+
+/* Pure GPU-composited build-layer snap */
+@keyframes johSnapIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.joh-layer-snap {
+  will-change: transform, opacity;
+  animation: johSnapIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Live blinking typing caret inside Figma text box */
+@keyframes johCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.joh-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.92em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 12px #D4193C, 0 0 6px #F42449;
+  animation: johCaretBlink 650ms steps(1) infinite;
+}
+
+/* Pulsing live bright glowing crimson indicator */
+@keyframes johPulseDot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 36, 73, 0.92), 0 0 12px rgba(212, 25, 60, 0.95);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(212, 25, 60, 0), 0 0 16px rgba(244, 36, 73, 0.78);
+  }
+}
+
+.joh-live-dot {
+  animation: johPulseDot 2s ease-in-out infinite;
+}
+
+/* Gentle floating ambient orb shimmer inside the Hero Logo Card */
+@keyframes johAuroraFloat {
+  0%, 100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+    opacity: 0.82;
+  }
+}
+
+.joh-aurora-orb {
+  animation: johAuroraFloat 7s ease-in-out infinite;
+}
+
+/* Media Stage 3 Bright Crimson paint sweep */
+@keyframes johPaintSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-14deg);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-14deg);
+  }
+}
+
+.joh-paint-sweep {
+  animation: johPaintSweep 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scanning emblem fades gracefully as crosshair burst launches */
+@keyframes johScanEmblemFade {
+  0%, 72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.joh-scan-emblem {
+  animation: johScanEmblemFade 1.65s ease-out forwards;
+}
+
+/* Smooth GPU-composited full-page website preview auto-scroll inside browser frames */
+@keyframes johSiteScroll {
+  0%, 10% {
+    transform: translate3d(0, 0, 0);
+  }
+  48%, 60% {
+    transform: translate3d(0, calc(-100% + var(--viewport-h, 250px)), 0);
+  }
+  94%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.joh-site-scroll {
+  will-change: transform;
+  animation: johSiteScroll var(--scroll-dur, 14s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.joh-vp-compact {
+  height: 215px;
+  --viewport-h: 215px;
+}
+
+.joh-vp-large {
+  height: 260px;
+  --viewport-h: 260px;
+}
+
+@media (min-width: 1280px) {
+  .joh-vp-compact {
+    height: 260px;
+    --viewport-h: 260px;
+  }
+
+  .joh-vp-large {
+    height: 340px;
+    --viewport-h: 340px;
+  }
+}
+
+.group:hover .joh-site-scroll {
+  animation-play-state: paused;
+}
+
+/* Synchronized live crimson scroll-progress thumb inside browser preview frame */
+@keyframes johScrollThumb {
+  0%, 10% {
+    transform: translate3d(0, 0%, 0);
+  }
+  48%, 60% {
+    transform: translate3d(0, 260%, 0);
+  }
+  94%, 100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.joh-scroll-thumb {
+  will-change: transform;
+  animation: johScrollThumb var(--scroll-dur, 14s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.group:hover .joh-scroll-thumb {
+  animation-play-state: paused;
+}
+
+/* Subtle cinematic Ken Burns motion for landscape studio/dashboard showcase visuals */
+@keyframes johMediaKenBurns {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+.joh-media-kenburns {
+  will-change: transform;
+  animation: johMediaKenBurns 13s ease-in-out infinite;
+}
+
+.group:hover .joh-media-kenburns {
+  animation-play-state: paused;
+}
+
+/* Custom Sleek Glowing Crimson Scrollbar on Pure Black */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F42449, #D4193C, #8F001A);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF4261, #D4193C);
+}

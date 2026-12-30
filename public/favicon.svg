@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="crimsonBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4193C" />
+      <stop offset="50%" stop-color="#540012" />
+      <stop offset="100%" stop-color="#2B010B" />
+    </linearGradient>
+    <linearGradient id="crimsonStroke" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#FFE7EA" />
+      <stop offset="100%" stop-color="#FF6B7A" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#crimsonBg)" stroke="#FF6B7A" stroke-width="2" />
+  <path d="M18 17L11 24L18 31M30 17L37 24L30 31M26.5 14.5L21.5 33.5" stroke="url(#crimsonStroke)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
